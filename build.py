@@ -14,13 +14,16 @@ Each experience page starts with a header:
     title: Teraffe 고소 밸브 조작 모바일 로봇
     nav: Teraffe 고소작업로봇          (left list label)
     org: 한국원자력연구원 · 인턴연구원     (shown above the title with the period)
+    team: 팀 구성                      (Information box)
+    role: 담당 업무                    (Information box)
+    review: 한 문단 회고               (Review box under the information)
     thumb: teraffe-integrated-sim.jpg  (picture on the home page card, from assets/)
     summary: 한두 문장 소개             (home page card text)
-    tags: ROS 2, Isaac Sim, CAN         (chips under the title and on the card)
+    tags: ROS 2, Isaac Sim, CAN         (chips in the information box and on the card)
     toc: true                           (this-page table of contents from ## headings)
     ---
 
-Markdown boxes are the same as in the note sites:
+Markdown boxes:
 
     !!! summary "한 줄 요약"          coloured box
     !!! issue "제목"                 problem / cause / fix card (side by side)
@@ -42,9 +45,8 @@ OUT = ROOT / '_site'
 SITE_TITLE = '서상령 포트폴리오'
 SITE_PATH = '/Portfolio/'  # 404.html links from the site root
 LINKS = [
-    ('KAERI 연구 노트', 'https://seosangryeong.github.io/Kaeri_note/'),
-    ('학업 노트', 'https://seosangryeong.github.io/academic_note/'),
     ('GitHub', 'https://github.com/seosangryeong'),
+    ('E-mail', 'mailto:seosang990911@gmail.com'),
 ]
 FONT = ('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/'
         'pretendardvariable-dynamic-subset.min.css')
@@ -169,7 +171,8 @@ def side_list(current, up, entries):
 
 def page(*, title, description, body, side, up, head='', toc=''):
     full = SITE_TITLE if title == SITE_TITLE else f'{title} | {SITE_TITLE}'
-    links = ''.join(f'<a class="header-link" href="{u}" target="_blank" rel="noopener">{escape(n)}</a>'
+    new_tab = ' target="_blank" rel="noopener"'
+    links = ''.join(f'<a class="header-link" href="{u}"{"" if u.startswith("mailto") else new_tab}>{escape(n)}</a>'
                     for n, u in LINKS)
     layout = 'layout'
     toc_side = toc_inline = toc_script = ''
@@ -230,6 +233,18 @@ def load():
     return entries
 
 
+def info_card(meta):
+    """Project information box at the top of an experience page (like the PDF summaries)."""
+    rows = [('개발 기간', meta['period']), ('팀 구성', meta.get('team', '')), ('담당 업무', meta.get('role', ''))]
+    dl = ''.join(f'<div><dt>{k}</dt><dd>{escape(v)}</dd></div>' for k, v in rows if v)
+    tags = chips(meta.get('tags', ''))
+    if tags:
+        dl += f'<div><dt>사용 기술</dt><dd>{tags}</dd></div>'
+    review = (f'<div class="review"><p class="review-label">Review</p><p>{escape(meta["review"])}</p></div>'
+              if meta.get('review') else '')
+    return f'<section class="info"><p class="info-label">Information</p><dl>{dl}</dl>{review}</section>'
+
+
 def cards(entries):
     html = ''
     for group, items in GROUPS:
@@ -267,7 +282,7 @@ def main():
         body = polish(render(fold_outs(text)))
         when = ' · '.join(x for x in (meta['period'], meta.get('org', '')) if x)
         head = (f'<header class="note-head"><p class="meta">{escape(when)}</p>'
-                f'<h1>{escape(meta["title"])}</h1>{chips(meta.get("tags", ""))}</header>')
+                f'<h1>{escape(meta["title"])}</h1></header>{info_card(meta)}')
         toc = page_toc(body) if meta.get('toc', '').lower() == 'true' else ''
         (out / 'index.html').write_text(page(
             title=meta['title'], description=meta.get('summary', meta['title']), body=body,

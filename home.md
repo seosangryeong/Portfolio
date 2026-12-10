@@ -12,8 +12,6 @@ description: 로봇 엔지니어 서상령의 포트폴리오입니다. 한국�
 <ul class="contact">
 <li><a href="mailto:seosang990911@gmail.com"><span class="label">E-mail</span>seosang990911@gmail.com</a></li>
 <li><a href="https://github.com/seosangryeong" target="_blank" rel="noopener"><span class="label">GitHub</span>seosangryeong</a></li>
-<li><a href="https://seosangryeong.github.io/Kaeri_note/" target="_blank" rel="noopener"><span class="label">노트</span>KAERI 연구 노트</a></li>
-<li><a href="https://seosangryeong.github.io/academic_note/" target="_blank" rel="noopener"><span class="label">노트</span>학업 노트</a></li>
 </ul>
 </div>
 </section>
@@ -42,7 +40,7 @@ description: 로봇 엔지니어 서상령의 포트폴리오입니다. 한국�
 
 ## 경험
 
-참여한 프로젝트마다 맡은 역할과 성과, 개발 중 마주한 문제와 해결 과정을 정리했습니다. 카드를 누르시면 자세한 내용을 보실 수 있으며, 전체 개발 과정은 각 페이지 하단의 **자세한 기록**에서 확인하실 수 있습니다.
+참여한 프로젝트마다 배경과 목표, 맡은 역할, 개발 과정, 마주한 문제와 해결 방법, 성과와 배운 점을 시간 순서대로 정리했습니다. 카드를 누르시면 각 프로젝트의 전체 과정을 처음부터 끝까지 보실 수 있습니다.
 
 {{experiences}}
 
